@@ -19,9 +19,11 @@ local function static(path)
     return statics[path]
 end
 
+-- WHY: the game unloads sounds nobody plays and reuses their memory, and IsValid is then true for whatever moved in.
+-- Such an object passed as a sound crashed the game after a new world, so a kept asset must still have its own name.
 function Audio.asset(path)
-    if valid(assets[path]) then return assets[path] end
-    local full = path .. "." .. path:match("[^/]+$")
+    local full, kept = path .. "." .. path:match("[^/]+$"), assets[path]
+    if valid(kept) and Audio.fullName(kept):sub(-#full) == full then return kept end
     local ok, object = pcall(LoadAsset, full)
     if not ok or not valid(object) then object = try(function() return StaticFindObject(full) end) end
     assets[path] = valid(object) and object or nil
@@ -73,7 +75,7 @@ function Audio.probe(world)
 end
 
 function Audio.destroy(comp)
-    if valid(comp) then try(function() comp:K2_DestroyComponent(comp) end) end
+    if valid(comp) and Audio.fullName(comp):find("^AudioComponent ") then try(function() comp:K2_DestroyComponent(comp) end) end
 end
 
 function Audio.setLowPass(comp, frequency)

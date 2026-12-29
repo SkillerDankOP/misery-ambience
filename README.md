@@ -1,5 +1,5 @@
-![](media/banner-ab803a800d.png)
-![](media/badges-en-ec1c57158c.png)
+![](media/banner-b7485a615f.png)
+![](media/badges-en-08b0ac3268.png)
 
 Swaps the music for a slow, dark ambience and puts sounds around you: owls and wolves at night, shots and wind in a storm, knocking and dripping underground. Every sound comes from the game itself.
 

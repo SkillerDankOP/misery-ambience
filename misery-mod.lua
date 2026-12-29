@@ -1,7 +1,7 @@
 return {
     id = "MiseryAmbience",
     name = "Ambience",
-    version = "1.0.0",
+    version = "1.0.1",
     entry = "Scripts/main.lua",
     requires = { "MiseryModHub" },
     hub = "1.15.0",

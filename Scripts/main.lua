@@ -147,7 +147,7 @@ end
 
 local function stopBed(fade)
     Audio.fadeOut(state.bed.comp, fade)
-    state.bed.comp = nil
+    state.bed.comp, state.bed.pausedAt = nil, nil
 end
 
 local function startBed(world, pawn, now)
@@ -179,6 +179,15 @@ local function stepBed(world, pawn, now)
         if valid(bed.comp) then stopBed(BLEND) end
         bed.nextAt = now
         return
+    end
+    -- WHY: a track started while the game is paused never plays, so the restart below tried another one every few seconds.
+    if Hub.layout.screen().paused then
+        bed.pausedAt = valid(bed.comp) and (bed.pausedAt or now) or nil
+        return
+    end
+    if bed.pausedAt then
+        local held = now - bed.pausedAt
+        bed.nextAt, bed.startedAt, bed.pausedAt = bed.nextAt + held, bed.startedAt + held, nil
     end
     if valid(bed.comp) and now - bed.startedAt > 1.5 and try(function() return bed.comp:IsPlaying() end) == false then
         stopBed(0)
