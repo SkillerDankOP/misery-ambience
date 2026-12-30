@@ -17,8 +17,6 @@ end
 
 local SHOTS = { from = EFFECTS, "DistantShoots01", "DistantShoots02", "DistantShoots03", "FarShootSoundMain" }
 
--- WHY: the game's playlist cues belong to SC_Music, which the mod silences to replace the music,
--- so the bed plays the same dark ambient waves directly, unclassed, and loops them itself.
 Catalog.BED = pool({
     from = "/Game/Sounds/DarkAmbients/BG_Music/",
     "WACHS_FX_120_Fmin_Ghostly_Atmo", "WACHS_FX_140_Dmin_Hollow", "WACHS_FX_75_Amin_Nepal_Tops", "WACHS_FX_80_Cmin_Bassic_Space",

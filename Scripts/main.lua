@@ -180,7 +180,6 @@ local function stepBed(world, pawn, now)
         bed.nextAt = now
         return
     end
-    -- WHY: a track started while the game is paused never plays, so the restart below tried another one every few seconds.
     if Hub.layout.screen().paused then
         bed.pausedAt = valid(bed.comp) and (bed.pausedAt or now) or nil
         return
@@ -445,8 +444,6 @@ local function step()
     if ms >= SLOW_MS then log(string.format("slow frame %.1fms", ms)) end
 end
 
--- WHY: presses and deaths arrive inside the game's own callbacks, and spawning sounds or loading assets there
--- froze the game, so they only queue the sound and the next tick plays it on the mod's own loop.
 local function queue(kind, urgent)
     if settings.enabled and (urgent or not state.stings.queued) then state.stings.queued = { kind = kind, urgent = urgent } end
 end

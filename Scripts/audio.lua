@@ -19,8 +19,6 @@ local function static(path)
     return statics[path]
 end
 
--- WHY: the game unloads sounds nobody plays and reuses their memory, and IsValid is then true for whatever moved in.
--- Such an object passed as a sound crashed the game after a new world, so a kept asset must still have its own name.
 function Audio.asset(path)
     local full, kept = path .. "." .. path:match("[^/]+$"), assets[path]
     if valid(kept) and Audio.fullName(kept):sub(-#full) == full then return kept end
@@ -87,8 +85,6 @@ function Audio.setLowPass(comp, frequency)
     end)
 end
 
--- WHY: a component made from Lua is collected unless something owns it; attached to the pawn it sits in its
--- OwnedComponents. SpawnSound2D froze the game from a settings button, so stings use this path as well.
 function Audio.attach(root, sound, volume, pitch, lowpass, fade)
     local gs = static(GS)
     if not gs or not valid(root) or not sound then return nil end
